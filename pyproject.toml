@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skillforge"
+version = "0.1.0"
+description = "Turn structured task traces into validated, human-reviewed Agent Skills."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+skillforge = "skillforge.__main__:main"
+
+[tool.setuptools]
+packages = ["skillforge"]

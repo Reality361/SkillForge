@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+.skillforge/
+local/
+.env
+.env.*
+*.sqlite3
+*.sqlite3-*
+GITHUB-PUBLISH.local.md
