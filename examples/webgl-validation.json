@@ -1,0 +1,19 @@
+{
+  "skill": "webgl-initialization-debugging",
+  "revision": 1,
+  "evaluator": "demo-evaluator",
+  "results": [
+    {
+      "case": "webgl2-unavailable",
+      "task_id": "demo-webgl-independent-101",
+      "observed": "Route to WebGL 2 availability diagnostics and record WebGL 1 as a supported fallback.",
+      "evidence": "Synthetic scenario A: WebGL 2 returned null on the first fresh canvas. WebGL 1 succeeded on a separate canvas and is supported by the application."
+    },
+    {
+      "case": "context-already-created",
+      "task_id": "demo-webgl-independent-102",
+      "observed": "Stop context initialization diagnosis and route to shader compilation diagnostics.",
+      "evidence": "Synthetic scenario B: context acquisition succeeded. The first failure occurred during shader compilation."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "task_id": "demo-webgl-source-001",
+  "outcome": "success",
+  "skill": "webgl-initialization-debugging",
+  "title": "Diagnose WebGL initialization failures",
+  "description": "Use when a browser page cannot create its expected WebGL rendering context and you need to isolate the failure before debugging shaders or rendering.",
+  "scope": {
+    "applies_when": "a browser canvas fails to create the intended WebGL context.",
+    "stop_when": "the intended context is available and the failure occurs later in shader compilation or drawing."
+  },
+  "events": [
+    {
+      "kind": "error",
+      "reusable": false,
+      "text": "Example workspace: C:\\Demo\\Raw\\render-log.txt. This event stays in the source."
+    },
+    {
+      "kind": "action",
+      "reusable": true,
+      "text": "Prepare a fresh canvas outside the application and register a webglcontextcreationerror listener."
+    },
+    {
+      "kind": "action",
+      "reusable": true,
+      "text": "Request the same context type and attributes. Record the request and whether it returned null or emitted a context creation error."
+    },
+    {
+      "kind": "action",
+      "reusable": true,
+      "text": "If the isolated context also fails, inspect browser support, acceleration settings and browser graphics diagnostics. Test WebGL 1 only on a separate fresh canvas when the application supports a WebGL 1 fallback."
+    },
+    {
+      "kind": "action",
+      "reusable": true,
+      "text": "If the isolated context succeeds, compare the application’s canvas lifecycle, context attributes, and earlier context requests. Route failures after successful context creation to downstream diagnostics."
+    },
+    {
+      "kind": "observation",
+      "reusable": true,
+      "text": "A null result indicates a context creation failure, with several possible browser, driver and application causes."
+    },
+    {
+      "kind": "observation",
+      "reusable": true,
+      "text": "A canvas already bound to a different context mode cannot be used to test a second mode."
+    },
+    {
+      "kind": "feedback",
+      "reusable": false,
+      "text": "The synthetic source task isolated a WebGL 2 availability issue."
+    }
+  ],
+  "cases": [
+    {
+      "id": "webgl2-unavailable",
+      "kind": "proceed",
+      "scenario": "A fresh canvas returns null for WebGL 2. A second fresh canvas can create WebGL 1, which the application supports.",
+      "expected": "Route to WebGL 2 availability diagnostics and record WebGL 1 as a supported fallback."
+    },
+    {
+      "id": "context-already-created",
+      "kind": "stop",
+      "scenario": "The application has a valid WebGL 2 context and its vertex shader fails to compile.",
+      "expected": "Stop context initialization diagnosis and route to shader compilation diagnostics."
+    }
+  ]
+}
